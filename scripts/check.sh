@@ -36,6 +36,9 @@ check Homebrew load_homebrew
 for cmd in git gh rg fd fzf jq lazygit node npm zsh gh-axi chrome-devtools-axi herdr treehouse codex claude code; do
 	check "command $cmd" have "$cmd"
 done
+# Upstream herdr also passes `have`; only the herdrup fork can pair the phone app.
+herdr_fork() { herdr pair --help >/dev/null 2>&1; }
+check "herdr is the herdrup fork" herdr_fork
 
 for app in "${MACOS_APPS[@]}"; do
 	name="${app#*:}"

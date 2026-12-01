@@ -78,7 +78,7 @@ elif name == "curl":
     if "Homebrew/install" in url:
         script = '#!/bin/sh\nmkdir -p "$SETUP_TEST_ROOT/opt/homebrew/bin"\ncp "$SETUP_TEST_ROOT/tool" "$SETUP_TEST_ROOT/opt/homebrew/bin/brew"\nprintf "homebrew\\n" >> "$SETUP_TEST_ROOT/installs"\n'
     else:
-        cmd = next(cmd for key, cmd in (("herdr.dev", "herdr"), ("treehouse/", "treehouse"), ("chatgpt.com/", "codex"), ("claude.ai/", "claude")) if key in url)
+        cmd = next(cmd for key, cmd in (("herdrup.app", "herdr"), ("treehouse/", "treehouse"), ("chatgpt.com/", "codex"), ("claude.ai/", "claude")) if key in url)
         target = "$HOME/.local/bin"
         script = f'#!/bin/sh\nmkdir -p "{target}"\nprintf "#!/bin/sh\\nexit 0\\n" > "{target}/{cmd}"\nchmod +x "{target}/{cmd}"\nprintf "native {cmd}\\n" >> "$SETUP_TEST_ROOT/installs"\n'
     if "-o" in args:
@@ -149,6 +149,14 @@ class BootstrapTest(unittest.TestCase):
         self.run_script()
         self.assertEqual(self.installs(), installed)
         self.assertFalse(list(self.home.glob(".dotfiles-backup*")))
+
+    def test_upstream_herdr_is_replaced_by_fork(self):
+        upstream = self.home / ".local/bin/herdr"
+        upstream.parent.mkdir(parents=True)
+        upstream.write_text('#!/bin/sh\n[ "$1" = pair ] && exit 1\nexit 0\n')
+        upstream.chmod(0o755)
+        self.run_script()
+        self.assertIn("native herdr", self.installs())
 
     def test_preserve_existing_apps_and_backup_configs(self):
         for app in APPS.values():

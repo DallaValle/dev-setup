@@ -3,7 +3,7 @@
 # Safe to re-run: each step skips itself if already satisfied.
 # macOS: Homebrew. WSL/Linux: apt where reliable, official release tarballs for
 # lazygit and node (apt's are missing or stale).
-# herdr, treehouse, Codex and Claude Code use their official installers on both.
+# herdr (herdrup fork), treehouse, Codex and Claude Code use their own installers on both.
 #
 # Version policy: a new machine gets the LATEST of everything. Every pin or skip
 # below is an exception recorded in programs/programs.md, never a default.
@@ -174,15 +174,15 @@ else
 	done
 fi
 
-# herdr: terminal workspace manager for AI coding agents, a single binary.
-# Same installer on macOS and WSL/Linux: the brew formula builds it (and llvm/rust)
-# from source, so we use the official installer, which drops a prebuilt binary into
-# ~/.local/bin. Not pinned: herdr updates itself with `herdr update`.
-if have herdr; then
-	echo "herdr already installed: $(herdr --version)"
+# herdr: the herdrup fork, a prebuilt binary in ~/.local/bin on macOS and WSL/Linux.
+# Upstream herdr (herdr.dev, brew) lacks `herdr pair` and `herdr gram`, which the
+# herdrup phone app needs, so an upstream binary is replaced, not kept.
+# Not pinned: the fork's `herdr update` follows the fork's own release channel.
+if have herdr && herdr pair --help >/dev/null 2>&1; then
+	echo "herdr (herdrup fork) already installed: $(herdr --version)"
 else
-	echo "installing herdr from herdr.dev/install.sh"
-	curl -fsSL https://herdr.dev/install.sh | sh
+	echo "installing herdr (herdrup fork) from herdrup.app/install.sh"
+	curl -fsSL https://herdrup.app/install.sh | sh
 fi
 
 # treehouse: reusable git worktree pool for parallel AI agent sessions.
