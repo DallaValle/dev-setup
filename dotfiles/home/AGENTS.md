@@ -30,3 +30,7 @@ These are common instructions for my agents across all scenarios.
 * Use `chrome-devtools-axi` for anything that needs a real browser: opening pages, clicking through flows, console, network, performance.
   Static pages and plain HTTP fetches do not need a browser, use curl or a fetch tool for those.
 * Both show live state when run with no arguments and a concise reference with `--help`, so start there instead of guessing flags.
+
+## Shared workflows
+
+* For approved Instagram Collab publishing or sharing a live Collab to Stories, use `~/.agents/skills/instagram-collab-publishing/SKILL.md`. If the Instagram composer reports a share error, check the live profile and invitation status before retrying.
